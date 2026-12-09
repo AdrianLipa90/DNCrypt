@@ -1,11 +1,13 @@
 from __future__ import annotations
+
+import sys
 import hashlib
 import importlib.util
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
 SPEC=importlib.util.spec_from_file_location("relflow",ROOT/"tools/relational_phase_flow_v3_challenge.py")
-rel=importlib.util.module_from_spec(SPEC); assert SPEC.loader is not None; SPEC.loader.exec_module(rel)
+rel=importlib.util.module_from_spec(SPEC); assert SPEC.loader is not None; sys.modules[SPEC.name] = rel; SPEC.loader.exec_module(rel)
 
 
 def entropy(label: bytes=b"x") -> bytes:

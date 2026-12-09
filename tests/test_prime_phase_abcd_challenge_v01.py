@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import sys
+
 import importlib.util
 from pathlib import Path
 
@@ -16,7 +18,7 @@ SPEC = importlib.util.spec_from_file_location(
 )
 abcd = importlib.util.module_from_spec(SPEC)
 assert SPEC.loader is not None
-SPEC.loader.exec_module(abcd)
+sys.modules[SPEC.name] = abcd; SPEC.loader.exec_module(abcd)
 
 
 def fixture():

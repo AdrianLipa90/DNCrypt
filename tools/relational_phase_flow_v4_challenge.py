@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import sys
+
 from dataclasses import asdict, dataclass
 import hashlib
 import importlib.util
@@ -18,7 +20,7 @@ SPEC_AB = importlib.util.spec_from_file_location(
 )
 ab = importlib.util.module_from_spec(SPEC_AB)
 assert SPEC_AB.loader is not None
-SPEC_AB.loader.exec_module(ab)
+sys.modules[SPEC_AB.name] = ab; SPEC_AB.loader.exec_module(ab)
 
 SPEC_V4 = importlib.util.spec_from_file_location(
     "dncrypt_noema_relflow_core_v4",
@@ -26,7 +28,7 @@ SPEC_V4 = importlib.util.spec_from_file_location(
 )
 v4 = importlib.util.module_from_spec(SPEC_V4)
 assert SPEC_V4.loader is not None
-SPEC_V4.loader.exec_module(v4)
+sys.modules[SPEC_V4.name] = v4; SPEC_V4.loader.exec_module(v4)
 
 SCHEMA = "dncrypt.noema-relational-phase-flow-v4/v0.1"
 BINDING_SCHEMA = "dncrypt.noema-relational-phase-flow-v4-binding/v0.1"

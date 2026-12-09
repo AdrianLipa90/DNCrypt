@@ -1,4 +1,6 @@
 from __future__ import annotations
+
+import sys
 import argparse, hashlib, importlib.util, json, statistics
 from dataclasses import asdict, replace
 from pathlib import Path
@@ -15,7 +17,7 @@ from dncrypt.util import blake2b256, canonical_json_bytes
 ROOT=Path(__file__).resolve().parents[1]
 
 def _load(name,path):
-    spec=importlib.util.spec_from_file_location(name,path); mod=importlib.util.module_from_spec(spec); assert spec.loader is not None; spec.loader.exec_module(mod); return mod
+    spec=importlib.util.spec_from_file_location(name,path); mod=importlib.util.module_from_spec(spec); assert spec.loader is not None; sys.modules[spec.name] = mod; spec.loader.exec_module(mod); return mod
 
 ab=_load('dncrypt_noema_abcd_v01',ROOT/'tools/prime_phase_abcd_challenge_v01.py')
 v4=_load('dncrypt_noema_relflow_v4_adapter',ROOT/'tools/relational_phase_flow_v4_challenge.py')
