@@ -1,4 +1,6 @@
 from __future__ import annotations
+
+import sys
 import hashlib
 import importlib.util
 from pathlib import Path
@@ -7,7 +9,7 @@ from dncrypt.genome import initial_genome
 
 ROOT=Path(__file__).resolve().parents[1]
 SPEC=importlib.util.spec_from_file_location("v4challenge",ROOT/"tools/relational_phase_flow_v4_challenge.py")
-v4c=importlib.util.module_from_spec(SPEC); assert SPEC.loader is not None; SPEC.loader.exec_module(v4c)
+v4c=importlib.util.module_from_spec(SPEC); assert SPEC.loader is not None; sys.modules[SPEC.name] = v4c; SPEC.loader.exec_module(v4c)
 
 
 def fixture(label: bytes=b"v4"):

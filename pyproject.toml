@@ -10,11 +10,11 @@ requires-python = ">=3.10"
 dependencies = ["cryptography>=42", "numpy>=1.26"]
 
 [project.optional-dependencies]
-test = ["pytest>=8", "hypothesis>=6.112"]
+test = ["pytest>=8", "hypothesis>=6.112", "noema-telekom @ git+https://github.com/AdrianLipa90/NOEMA-Telekom.git@8126e777d92d4d059d2e75f8cc18404ebfda3c58"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
 
 [tool.pytest.ini_options]
-pythonpath = ["src"]
+pythonpath = ["src", "tools"]
 addopts = "-q"

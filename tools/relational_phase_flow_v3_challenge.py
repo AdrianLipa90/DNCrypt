@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import sys
+
 import argparse
 from dataclasses import asdict, dataclass, replace
 import hashlib
@@ -26,7 +28,7 @@ SPEC_ABCD = importlib.util.spec_from_file_location(
 )
 ab = importlib.util.module_from_spec(SPEC_ABCD)
 assert SPEC_ABCD.loader is not None
-SPEC_ABCD.loader.exec_module(ab)
+sys.modules[SPEC_ABCD.name] = ab; SPEC_ABCD.loader.exec_module(ab)
 challenge = ab.challenge
 base = ab.base
 
@@ -36,7 +38,7 @@ SPEC_CORE = importlib.util.spec_from_file_location(
 )
 core = importlib.util.module_from_spec(SPEC_CORE)
 assert SPEC_CORE.loader is not None
-SPEC_CORE.loader.exec_module(core)
+sys.modules[SPEC_CORE.name] = core; SPEC_CORE.loader.exec_module(core)
 
 SCHEMA = "dncrypt.noema-relational-phase-flow-v3/v0.1"
 BINDING_SCHEMA = "dncrypt.noema-relational-phase-flow-candidate-binding/v0.1"

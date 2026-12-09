@@ -1,10 +1,6 @@
 from __future__ import annotations
-import hashlib, sys
+import hashlib
 from itertools import permutations
-sys.path.insert(0,'/mnt/data/dncrypt_native_exact/src')
-sys.path.insert(0,'/mnt/data/noema_mutword_v5/src')
-sys.path.insert(0,'/mnt/data/dncrypt_mutword_native')
-sys.path.insert(0,'/mnt/data/dncrypt_mutword_native/tools')
 
 from noema_telekom.relational_phase_flow import RelationalPhaseFlow36D
 from noema_telekom.mutation_word_v5 import relational_word, MutationWord

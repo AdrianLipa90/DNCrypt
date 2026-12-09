@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import sys
+
 import argparse
 from dataclasses import asdict, dataclass, replace
 import hashlib
@@ -34,7 +36,7 @@ SPEC = importlib.util.spec_from_file_location(
 )
 challenge = importlib.util.module_from_spec(SPEC)
 assert SPEC.loader is not None
-SPEC.loader.exec_module(challenge)
+sys.modules[SPEC.name] = challenge; SPEC.loader.exec_module(challenge)
 base = challenge.base
 
 SCHEMA = "dncrypt.noema-prime-phase-abcd/v0.1"
